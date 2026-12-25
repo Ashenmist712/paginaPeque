@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#090910" />
+    <meta name="description" content="Un pequeño detalle de Navidad." />
+    <title>Un pequeño detalle de Navidad</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="public/css/styles.css" />
+  </head>
+  <body class="intro-active">
+    <!-- Intro cinematográfica y sus tres escenas; la animación se controla en main.js. -->
+    <div class="intro" id="intro" aria-label="Introducción navideña">
+      <div class="night-sky" aria-hidden="true"></div>
+      <canvas class="fireworks" id="fireworks" aria-hidden="true"></canvas>
+      <p class="intro-kicker">Un pequeño detalle de Navidad</p>
+      <button class="open-button" id="openExperience" type="button">
+        Abrir
+      </button>
+      <button class="skip-button" id="skipIntro" type="button" hidden>
+        Saltar
+      </button>
+      <div class="cinema-scene city-scene" id="cityScene" aria-hidden="true">
+        <div class="cityline">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+          ><i></i>
+        </div>
+      </div>
+      <div class="cinema-scene tree-scene" id="treeScene" aria-hidden="true">
+        <span class="tree-star">✦</span>
+        <pre class="ascii-tree" id="asciiTree"></pre>
+      </div>
+      <p class="intro-phase-label" id="phaseLabel" aria-live="polite"></p>
+    </div>
+
+    <!-- Contenido principal en tonos pastel. -->
+    <main class="site-content" id="mainContent" aria-hidden="true">
+      <section
+        class="hero section-wrap"
+        id="inicio"
+        aria-labelledby="heroTitle"
+      >
+        <div class="hero-orbit" aria-hidden="true">✦</div>
+        <p class="eyebrow">Para alguien que hace especial lo cotidiano</p>
+        <h1 id="heroTitle">
+          Feliz Navidad, peque <span class="heart">♥</span>
+        </h1>
+        <p class="type-line">
+          <span id="serendipiaLine"></span
+          ><span id="serendipiaPhrase" class="serendipia-nowrap"
+            ><span class="typing-cursor" aria-hidden="true">|</span></span
+          >
+        </p>
+        <p class="hero-hint">toca "serendipia"</p>
+        <p class="hero-note">Un instante pequeño, guardado con cariño.</p>
+        <a
+          class="scroll-cue"
+          href="#fotos"
+          aria-label="Seguir hacia las fotografías"
+          >↓</a
+        >
+      </section>
+
+      <section
+        class="photo-section section-wrap"
+        id="fotos"
+        aria-label="Fotografías juntos"
+      >
+        <p id="fraseFotos" class="frase-fotos" aria-live="polite" hidden></p>
+        <div class="photo-grid">
+          <figure class="polaroid reveal">
+            <img
+              src="public/img/fotoJuntos1.jpg"
+              alt="Un recuerdo juntos"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="polaroid reveal">
+            <img
+              src="public/img/fotoJuntos2.jpg"
+              alt="Un recuerdo juntos"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="polaroid reveal">
+            <img
+              src="public/img/fotoJuntos3.jpg"
+              alt="Un recuerdo juntos"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <!-- El sobre despliega las tres notas; los visuales SVG son el respaldo para gifsPoemas vacío. -->
+      <section
+        class="poems-section section-wrap"
+        id="poemas"
+        aria-labelledby="poemsHeading"
+      >
+        <h2 class="section-heading" id="poemsHeading">Unas palabras para ti</h2>
+        <button
+          class="envelope"
+          id="envelope"
+          type="button"
+          aria-expanded="false"
+          aria-controls="poemList"
+        >
+          <span class="envelope-body" aria-hidden="true"></span
+          ><span class="envelope-flap" aria-hidden="true"></span>
+          <span class="envelope-seal" aria-hidden="true">♥</span
+          ><span class="envelope-hint">Toca para abrir</span>
+        </button>
+        <div class="poem-list" id="poemList" aria-hidden="true">
+          <article class="poem-card">
+            <div class="poem-art" data-poem-visual="0" aria-hidden="true">
+              <svg class="art-svg sky-art" viewBox="0 0 360 260" role="img">
+                <defs>
+                  <linearGradient id="skyWash" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#e7defe" />
+                    <stop offset="1" stop-color="#fff8f8" />
+                  </linearGradient>
+                </defs>
+                <rect width="360" height="260" rx="24" fill="url(#skyWash)" />
+                <circle
+                  class="day-glow"
+                  cx="170"
+                  cy="112"
+                  r="52"
+                  fill="#fff8e9"
+                  opacity=".5"
+                />
+                <circle class="art-twinkle" cx="55" cy="63" r="3" fill="#fff" />
+                <circle
+                  class="art-twinkle delay-one"
+                  cx="294"
+                  cy="76"
+                  r="4"
+                  fill="#fff"
+                />
+                <path
+                  class="falling-star star-one"
+                  d="m97 70 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"
+                  fill="#9b87f5"
+                />
+                <path
+                  class="falling-star star-two"
+                  d="m266 116 2 4 4 2-4 2-2 4-2-4-4-2 4-2Z"
+                  fill="#fff"
+                />
+                <path d="M0 202q74-33 150-2t210-3v63H0Z" fill="#d9cafa" />
+                <path
+                  d="M0 215q83-17 151 0t209-4v49H0Z"
+                  fill="#c8b6ff"
+                  opacity=".5"
+                />
+                <g class="falling-leaf leaf-one">
+                  <path
+                    d="M80 131c12-12 23-3 17 8-7 8-15 3-17-8Z"
+                    fill="#9b87f5"
+                  />
+                  <path d="m82 132 12 7" stroke="#7c63e6" stroke-width="1" />
+                </g>
+                <g class="falling-leaf leaf-two">
+                  <path
+                    d="M275 155c-12-12-23-3-17 8 7 8 15 3 17-8Z"
+                    fill="#efc7d0"
+                  />
+                  <path d="m273 156-12 7" stroke="#c94a5e" stroke-width="1" />
+                </g>
+                <g class="flower-sway">
+                  <path
+                    d="M239 205c2-18 1-33 3-49"
+                    fill="none"
+                    stroke="#7c63e6"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M241 183c-11-12-21-7-22 1 9 7 16 6 22-1Z"
+                    fill="#9b87f5"
+                  />
+                  <path
+                    d="M242 174c10-12 20-8 21 0-8 8-15 8-21 0Z"
+                    fill="#c8b6ff"
+                  />
+                  <g class="flower-head">
+                    <ellipse cx="242" cy="145" rx="7" ry="14" fill="#fff8e9" />
+                    <ellipse
+                      cx="242"
+                      cy="145"
+                      rx="7"
+                      ry="14"
+                      fill="#e7defe"
+                      transform="rotate(60 242 145)"
+                    />
+                    <ellipse
+                      cx="242"
+                      cy="145"
+                      rx="7"
+                      ry="14"
+                      fill="#fff8e9"
+                      transform="rotate(120 242 145)"
+                    />
+                    <circle cx="242" cy="145" r="6" fill="#c94a5e" />
+                  </g>
+                </g>
+                <g class="stick-person">
+                  <ellipse
+                    cx="151"
+                    cy="202"
+                    rx="35"
+                    ry="5"
+                    fill="#7c63e6"
+                    opacity=".13"
+                  />
+                  <path
+                    d="M151 170v21m0 0q-15 8-29 12h30q10 0 15-6m-16-6q13 5 25 14h-18"
+                    fill="none"
+                    stroke="#251d33"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <circle
+                    cx="151"
+                    cy="153"
+                    r="15"
+                    fill="#fff8f8"
+                    stroke="#251d33"
+                    stroke-width="2.5"
+                  />
+                  <circle cx="146" cy="152" r="1.6" fill="#251d33" />
+                  <circle cx="156" cy="152" r="1.6" fill="#251d33" />
+                  <path
+                    d="M147 159q4 4 8 0"
+                    fill="none"
+                    stroke="#c94a5e"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M144 169q-13-10-10-22 1-6 7-8m17 30q13-10 10-22-1-6-7-8M141 139q-10-7-3-14 7-6 13 4 7-10 14-4 7 7-4 14"
+                    fill="none"
+                    stroke="#251d33"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    class="gesture-heart"
+                    d="M156 130c-5-5-10 2 0 8 10-6 5-13 0-8Z"
+                    fill="#c94a5e"
+                  />
+                </g>
+                <path
+                  class="floating-heart"
+                  d="M151 61c-8-8-17 3 0 15 17-12 8-23 0-15Z"
+                  fill="#c94a5e"
+                />
+              </svg>
+            </div>
+            <div class="poem-copy">
+              <p>
+                No sé si ya lo sabes,<br />pero hay algo en tu forma de estar<br />que
+                me cambia el rumbo del día<br />sin pedir permiso.<br />Me gusta
+                cómo hablas,<br />cómo te ríes cuando algo te sorprende,<br />y
+                ese silencio cómodo<br />que aparece cuando estás cerca.<br />No
+                te escribo promesas gigantes,<br />solo esta certeza
+                chiquita:<br />ojalá me dejes<br />seguir descubriéndote.
+              </p>
+            </div>
+          </article>
+          <article class="poem-card">
+            <div class="poem-art" data-poem-visual="1" aria-hidden="true">
+              <svg class="art-svg moon-art" viewBox="0 0 360 260" role="img">
+                <defs>
+                  <linearGradient id="moonWash" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#e7defe" />
+                    <stop offset="1" stop-color="#d9cafa" />
+                  </linearGradient>
+                </defs>
+                <rect width="360" height="260" rx="24" fill="url(#moonWash)" />
+                <g class="moon-rise">
+                  <circle cx="274" cy="60" r="34" fill="#fff8e9" />
+                  <circle cx="291" cy="45" r="32" fill="#d9cafa" />
+                </g>
+                <circle class="art-twinkle" cx="65" cy="48" r="3" fill="#fff" />
+                <circle
+                  class="art-twinkle delay-one"
+                  cx="178"
+                  cy="56"
+                  r="3.5"
+                  fill="#fff"
+                />
+                <path
+                  class="art-twinkle delay-two"
+                  d="m315 114 2 4 4 2-4 2-2 4-2-4-4-2 4-2Z"
+                  fill="#7c63e6"
+                />
+                <g class="cloud-drift cloud-one">
+                  <path
+                    d="M18 126c2-12 16-17 26-10 5-16 28-16 32 1 12-5 22 4 20 14H24c-4-1-6-2-6-5Z"
+                    fill="#fff8f8"
+                    opacity=".9"
+                  />
+                  <path
+                    d="M245 116c1-10 12-14 20-9 4-13 23-13 27 1 9-4 18 3 16 12h-59c-3-1-4-2-4-4Z"
+                    fill="#fff8f8"
+                    opacity=".75"
+                  />
+                </g>
+                <path
+                  d="M0 168q70-15 138 0t222-2v92H0Z"
+                  fill="#c8b6ff"
+                  opacity=".68"
+                />
+                <path d="M0 205h360v55H0Z" fill="#7c63e6" opacity=".92" />
+                <g class="road-dashes" fill="#fff8e9">
+                  <path
+                    d="M-390 233h22M-338 233h22M-286 233h22M-234 233h22M-182 233h22M-130 233h22M-78 233h22M-26 233h22M26 233h22M78 233h22M130 233h22M182 233h22M234 233h22M286 233h22M338 233h22M390 233h22M442 233h22M494 233h22M546 233h22M598 233h22M650 233h22M702 233h22"
+                  />
+                </g>
+                <g class="icecream-sway">
+                  <path
+                    d="m42 145 10 27 10-27Z"
+                    fill="#d9c8fb"
+                    stroke="#7c63e6"
+                    stroke-width="1"
+                  />
+                  <path
+                    d="M42 145c-6-4-2-12 4-11 4-7 13-3 13 3 6 4 3 10-2 10Z"
+                    fill="#fff8e9"
+                  />
+                </g>
+                <g class="bus-bounce">
+                  <path
+                    d="M74 173c0-8 6-14 14-14h173c8 0 14 6 14 14v39H74Z"
+                    fill="#9b87f5"
+                    stroke="#7c63e6"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M87 166h45v24H87Zm52 0h47v24h-47Zm54 0h26v24h-26Z"
+                    fill="#fff8e9"
+                    stroke="#7c63e6"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M223 166h36c4 0 7 3 7 7v17h-43Z"
+                    fill="#f8f4ff"
+                    stroke="#7c63e6"
+                    stroke-width="1.5"
+                  />
+                  <circle cx="102" cy="179" r="6" fill="#f8f4ff" />
+                  <circle cx="157" cy="179" r="6" fill="#f8f4ff" />
+                  <path
+                    d="M98 180q4 4 8 0m-4 0v2m51-2q4 4 8 0m-4 0v2"
+                    fill="none"
+                    stroke="#251d33"
+                    stroke-width="1"
+                    stroke-linecap="round"
+                  />
+                  <path d="M82 196h184v7H82Z" fill="#fff8e9" opacity=".85" />
+                  <path
+                    d="M270 194h5"
+                    stroke="#fff8e9"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+                  <g class="wheel-roll wheel-back">
+                    <circle cx="119" cy="212" r="15" fill="#251d33" />
+                    <circle cx="119" cy="212" r="8" fill="#fff8e9" />
+                    <path
+                      d="M119 205v14m-7-7h14m-12-5 10 10m0-10-10 10"
+                      stroke="#7c63e6"
+                      stroke-width="2"
+                    />
+                  </g>
+                  <g class="wheel-roll wheel-front">
+                    <circle cx="239" cy="212" r="15" fill="#251d33" />
+                    <circle cx="239" cy="212" r="8" fill="#fff8e9" />
+                    <path
+                      d="M239 205v14m-7-7h14m-12-5 10 10m0-10-10 10"
+                      stroke="#7c63e6"
+                      stroke-width="2"
+                    />
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <div class="poem-copy">
+              <p>
+                Me di cuenta de que eres de las personas<br />que se fijan en
+                detalles que casi todos pasan de largo,<br />y sin querer me
+                contagiaste esas ganas de observar.<br />Aún me acuerdo de
+                aquella tarde por un helado,<br />y de esos viajes que nos hemos
+                ido juntos como <br />cuando te ganó el sueño justo a mi
+                lado.<br />No sé qué tienen esos momentos tan simples,<br />ni
+                lo fácil que se vuelve tomarte la mano sin avisar;<br />solo sé
+                que hay vínculos que no se explican…<br />y la verdad, tampoco
+                me urge explicarlos.
+              </p>
+            </div>
+          </article>
+          <article class="poem-card">
+            <div class="poem-art" data-poem-visual="2" aria-hidden="true">
+              <svg
+                class="art-svg constellation-art"
+                viewBox="0 0 360 260"
+                role="img"
+              >
+                <defs>
+                  <linearGradient id="starWash" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#e8ddff" />
+                    <stop offset="1" stop-color="#fff8f8" />
+                  </linearGradient>
+                </defs>
+                <rect width="360" height="260" rx="24" fill="url(#starWash)" />
+                <g
+                  fill="none"
+                  stroke="#9b87f5"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                >
+                  <path
+                    class="constellation-line line-one"
+                    pathLength="1"
+                    d="M58 91 104 70 143 110"
+                  />
+                  <path
+                    class="constellation-line line-two"
+                    pathLength="1"
+                    d="M143 110 190 61 237 98 285 56"
+                  />
+                  <path
+                    class="constellation-line line-three"
+                    pathLength="1"
+                    d="M143 110 126 145 183 129 216 160"
+                  />
+                </g>
+                <g fill="#fff8e9">
+                  <circle class="star-node" cx="58" cy="91" r="4" />
+                  <circle
+                    class="star-node delay-one"
+                    cx="104"
+                    cy="70"
+                    r="4.5"
+                  />
+                  <circle class="star-node delay-two" cx="143" cy="110" r="5" />
+                  <circle class="star-node" cx="190" cy="61" r="4.5" />
+                  <circle class="star-node delay-one" cx="237" cy="98" r="4" />
+                  <circle
+                    class="star-node delay-two"
+                    cx="285"
+                    cy="56"
+                    r="4.5"
+                  />
+                  <circle class="star-node" cx="126" cy="145" r="3.5" />
+                  <circle
+                    class="star-node delay-one"
+                    cx="183"
+                    cy="129"
+                    r="3.5"
+                  />
+                  <circle
+                    class="star-node delay-two"
+                    cx="216"
+                    cy="160"
+                    r="3.5"
+                  />
+                </g>
+                <text class="math-mark math-pi" x="34" y="143" fill="#7c63e6">
+                  π
+                </text>
+                <text
+                  class="math-mark math-not-equal"
+                  x="311"
+                  y="139"
+                  fill="#7c63e6"
+                >
+                  ≠
+                </text>
+                <text
+                  class="math-mark math-question"
+                  x="297"
+                  y="91"
+                  fill="#c94a5e"
+                >
+                  ?
+                </text>
+                <g class="shooting-star">
+                  <path
+                    d="m319 76-17 16"
+                    stroke="#fff8e9"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="301" cy="94" r="3" fill="#fff8e9" />
+                </g>
+                <path d="M0 221q76-28 153 0t207-4v43H0Z" fill="#d9cafa" />
+                <path
+                  d="M0 232q81-19 158 0t202-3v31H0Z"
+                  fill="#c8b6ff"
+                  opacity=".58"
+                />
+                <g class="observing-figure observer-one">
+                  <circle
+                    cx="132"
+                    cy="190"
+                    r="12"
+                    fill="#fff8f8"
+                    stroke="#251d33"
+                    stroke-width="2"
+                  />
+                  <circle cx="129" cy="188" r="1.4" fill="#251d33" />
+                  <path
+                    d="M134 193q4-1 5 2"
+                    fill="none"
+                    stroke="#251d33"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M132 202v20m0-14q-9 2-13 10m13-10q8 2 12 8m-12 6q-13 9-20 10h25q7 0 12-5"
+                    fill="none"
+                    stroke="#251d33"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <circle
+                    class="blush-dot"
+                    cx="124"
+                    cy="194"
+                    r="2.5"
+                    fill="#c94a5e"
+                    opacity=".55"
+                  />
+                </g>
+                <g class="observing-figure observer-two">
+                  <circle
+                    cx="202"
+                    cy="190"
+                    r="12"
+                    fill="#fff8f8"
+                    stroke="#251d33"
+                    stroke-width="2"
+                  />
+                  <circle cx="199" cy="188" r="1.4" fill="#251d33" />
+                  <path
+                    d="M204 193q4-1 5 2"
+                    fill="none"
+                    stroke="#251d33"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M202 202v20m0-13q-7 3-10 9m10-9q7 1 11 7m-11 6q-11 8-18 9h24q7 0 12-5"
+                    fill="none"
+                    stroke="#251d33"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <circle
+                    class="blush-dot blush-two"
+                    cx="194"
+                    cy="194"
+                    r="2.5"
+                    fill="#c94a5e"
+                    opacity=".55"
+                  />
+                </g>
+                <path
+                  class="pointing-arm"
+                  d="M210 210q14-16 21-39l11-42"
+                  fill="none"
+                  stroke="#251d33"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="m239 131 3-5 1 6"
+                  fill="none"
+                  stroke="#251d33"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <div class="poem-copy">
+              <p>
+                Admiro cómo <span class="simbolo">π</span>ensas:<br />la forma
+                en que le encuentras sentido al desorden<br />y esa mezcla rara
+                entre ser brillante<br />y reírte de lo más simple.<br />Con
+                todo lo que sabes resolver,<br />me da mucha curiosidad<br />cómo
+                te quedas sin saber qué decir<br />cuando te sostengo la
+                mirada<br />y te sonrojas sin poder evitarlo.<br />Si esto fuera
+                lógica, tú <span class="simbolo">≠</span> el resto,<br />porque
+                contigo no me interesa sacar cuentas exactas<br />ni adelantarme
+                al resultado.<br />Solo dejo una incógnita en el aire:<br />si
+                esto ya pasa con un res<span class="simbolo">π</span>ro y un par
+                de miradas…<br />¿te imaginas lo que sigue?
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- El audio de voz queda arriba; videos mudos se activan al entrar en pantalla. -->
+      <section
+        class="media-section section-wrap"
+        id="media"
+        aria-label="Un último recuerdo"
+      >
+        <div class="voice-sticky">
+          <p class="voice-guide">
+            Dale play y mira abajo <span class="simbolo">↓</span> · Mejor con
+            audífonos
+          </p>
+          <div class="voice-player" id="voicePlayer">
+            <button
+              class="voice-toggle"
+              id="voiceToggle"
+              type="button"
+              aria-label="Reproducir audio de voz"
+            >
+              ▶</button
+            ><span class="voice-time" id="voiceCurrent">0:00</span
+            ><input
+              class="voice-progress"
+              id="voiceProgress"
+              type="range"
+              min="0"
+              max="100"
+              value="0"
+              aria-label="Progreso del audio de voz"
+            /><span class="voice-time" id="voiceDuration">0:00</span
+            ><audio id="voiceAudio" preload="metadata"></audio>
+          </div>
+          <p class="voice-status" id="voiceStatus" aria-live="polite"></p>
+        </div>
+        <p class="media-note">
+          Me gusta tu actitud y cómo ves las cosas; tienes una forma de pensar
+          que sí te diferencia del resto. Y verte así, siendo tú sin esfuerzo,
+          es de lo mejor.
+        </p>
+        <div class="video-grid">
+          <div class="video-frame reveal">
+            <video
+              src="public/videos/videoPinata.mp4"
+              muted
+              autoplay
+              loop
+              playsinline
+              aria-label="Recuerdo de una piñata"
+            ></video>
+          </div>
+          <div class="video-frame reveal">
+            <video
+              src="public/videos/videoHelado.mp4"
+              muted
+              autoplay
+              loop
+              playsinline
+              aria-label="Recuerdo de un helado"
+            ></video>
+          </div>
+        </div>
+        <!-- Opción para más adelante: public/videos/videoFloresHelado.mp4; no se muestra en esta versión. -->
+      </section>
+    </main>
+
+    <!-- Música persistente, diálogo de definición y cierre cinematográfico. -->
+    <button
+      class="music-toggle"
+      id="musicToggle"
+      type="button"
+      aria-label="Silenciar música"
+      aria-pressed="false"
+      hidden
+    >
+      ♫
+    </button>
+    <audio
+      id="backgroundMusic"
+      src="public/audio/cancion.mp3"
+      preload="auto"
+      loop
+    ></audio>
+    <div
+      class="modal"
+      id="serendipiaModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      hidden
+    >
+      <button
+        class="modal-backdrop"
+        type="button"
+        aria-label="Cerrar definición"
+      ></button>
+      <div class="modal-card" role="document">
+        <button
+          class="modal-close"
+          id="closeModal"
+          type="button"
+          aria-label="Cerrar"
+        >
+          ×
+        </button>
+        <p class="eyebrow">Una palabra bonita</p>
+        <h2 id="modalTitle">Serendipia</h2>
+        <p>
+          Un hallazgo valioso que ocurre por casualidad, como un regalo
+          inesperado del azar.
+        </p>
+      </div>
+    </div>
+    <div class="final-screen" id="finalScreen" aria-hidden="true">
+      <div class="night-sky" aria-hidden="true"></div>
+      <div class="final-content">
+        <svg
+          class="final-illustration"
+          width="220"
+          height="140"
+          viewBox="0 0 220 140"
+          aria-hidden="true"
+        >
+          <g
+            class="final-constellation"
+            fill="none"
+            stroke="#dfd3f2"
+            stroke-width="1"
+          >
+            <path d="m29 43 16-13 17 15 17-21 16 17 18-12" />
+            <path d="m34 85 16-11 12 10 15-14" opacity=".7" />
+          </g>
+          <g fill="#f5effa">
+            <path
+              class="final-star twinkle-one"
+              d="m29 34 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"
+            />
+            <path
+              class="final-star twinkle-two"
+              d="m77 20 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5Z"
+            />
+            <path
+              class="final-star twinkle-three"
+              d="m114 44 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5Z"
+            />
+            <circle class="final-star twinkle-two" cx="46" cy="30" r="2.2" />
+            <circle class="final-star twinkle-three" cx="79" cy="24" r="2" />
+            <circle class="final-star twinkle-one" cx="95" cy="41" r="2.3" />
+          </g>
+          <g class="final-moon">
+            <path
+              d="M174 22a16 16 0 1 0 15 26 13 13 0 0 1-15-26Z"
+              fill="#f5effa"
+              stroke="#dfd3f2"
+              stroke-width="1.2"
+            />
+          </g>
+          <g class="final-shooting-star">
+            <path
+              d="m192 29 14-12"
+              stroke="#f5effa"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+            <circle cx="192" cy="29" r="2.1" fill="#f5effa" />
+          </g>
+          <path
+            d="M15 116q45-19 91 0t99-1"
+            fill="none"
+            stroke="#dfd3f2"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M18 120q48-13 91 0t96-1v10H18Z"
+            fill="#dfd3f2"
+            opacity=".12"
+          />
+          <g
+            class="final-mono mono-one"
+            fill="none"
+            stroke="#f5effa"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="70" cy="91" r="8" />
+            <path
+              d="M67 90h.5m5.5 0h.5m-5 4q2 2 4 0M70 99v12m0-7q-8 2-10 9m10-9q7 1 11 6m-11 1q-7 4-14 6h18q4 0 7-3"
+            />
+          </g>
+          <g
+            class="final-mono mono-two"
+            fill="none"
+            stroke="#f5effa"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="108" cy="90" r="8" />
+            <path
+              d="M105 89h.5m5.5 0h.5m-5 4q2 2 4 0M108 98v13m0-8q-7 1-10 6m10-6q7 0 10 5m-10 3q-7 5-13 6h17q4 0 7-3"
+            />
+          </g>
+          <path
+            class="final-heart"
+            d="M89 77c-8-8-17 3 0 15 17-12 8-23 0-15Z"
+            fill="#e07a9a"
+          />
+        </svg>
+        <p class="final-line">
+          <span id="finalTyped"></span
+          ><span class="typing-cursor" aria-hidden="true">|</span>
+        </p>
+        <button class="replay-button" id="replayButton" type="button">
+          Volver a ver
+        </button>
+      </div>
+    </div>
+    <script src="public/js/frases.js" defer></script>
+    <script src="public/js/main.js" defer></script>
+  </body>
+</html>
